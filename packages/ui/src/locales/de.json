@@ -5383,5 +5383,12 @@
     "guide": "Anleitung öffnen",
     "statusNotYet": "noch nicht verbunden",
     "stepSetUp": "Einrichten"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "open": "Terminal öffnen",
+    "exited": "Die Shell wurde beendet ({{code}}).",
+    "restart": "Neu starten",
+    "failed": "Das Terminal konnte nicht starten: {{error}}"
   }
 }

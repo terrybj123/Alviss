@@ -5317,5 +5317,12 @@
     "guide": "ガイドを開く",
     "statusNotYet": "未接続",
     "stepSetUp": "設定"
+  },
+  "terminal": {
+    "title": "ターミナル",
+    "open": "ターミナルを開く",
+    "exited": "シェルが終了しました（{{code}}）。",
+    "restart": "もう一度起動",
+    "failed": "ターミナルを起動できませんでした: {{error}}"
   }
 }

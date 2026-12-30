@@ -5449,5 +5449,12 @@
     "guide": "Apri la guida",
     "statusNotYet": "non ancora collegato",
     "stepSetUp": "Configura"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "open": "Open Terminal",
+    "exited": "The shell has exited ({{code}}).",
+    "restart": "Start again",
+    "failed": "The terminal could not start: {{error}}"
   }
 }

@@ -5383,5 +5383,12 @@
     "guide": "Handleiding openen",
     "statusNotYet": "nog niet verbonden",
     "stepSetUp": "Instellen"
+  },
+  "terminal": {
+    "title": "Terminal",
+    "open": "Open Terminal",
+    "exited": "The shell has exited ({{code}}).",
+    "restart": "Start again",
+    "failed": "The terminal could not start: {{error}}"
   }
 }

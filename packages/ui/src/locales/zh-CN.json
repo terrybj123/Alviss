@@ -5317,5 +5317,12 @@
     "guide": "打开指南",
     "statusNotYet": "尚未连接",
     "stepSetUp": "设置"
+  },
+  "terminal": {
+    "title": "终端",
+    "open": "打开终端",
+    "exited": "终端已退出（{{code}}）。",
+    "restart": "重新启动",
+    "failed": "无法启动终端：{{error}}"
   }
 }

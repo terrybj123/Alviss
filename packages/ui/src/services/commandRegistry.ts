@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Sparkles,
+import { Sparkles, SquareTerminal,
   Calendar, Columns2, Download, FileText, FolderOpen,
   Gauge, Keyboard, ListChecks, Mail, MessageSquare, Moon, NotebookText, Palette, Pencil, Printer, RefreshCw, Replace,
   Rows2, Save, Search, Settings, SquareArrowOutUpRight, Trash2, Type, Waypoints, X,
@@ -106,6 +106,8 @@ export interface CommandDeps {
   themeTogglePinned?: () => boolean;
   /** Opens the AI chat panel (plan §5.1) — the palette is its door. */
   openChat?: () => void;
+  /** Opens the docked terminal (2026-12-30) — same dock as the chat. */
+  openTerminal?: () => void;
   openSettings?: () => void;
   openShortcuts?: () => void;
   activePath?: () => string | null;
@@ -164,6 +166,7 @@ export function buildAppCommands(d: CommandDeps): AppCommand[] {
     need(d.openTemplatePicker, (run) => ({ id: "insert-template", group: "note", icon: FileText, titleKey: "shortcuts.insertTemplate", titleDefault: "Vorlage einfügen", hint: "Mod+Alt+T", run })),
     need(d.saveActiveAsTemplate, (run) => ({ id: "template-from-note", group: "note", icon: Save, titleKey: "editor.saveAsTemplate", titleDefault: "Aktuelle Notiz als Vorlage speichern", run, isAvailable: note })),
     need(d.openChat, (run) => ({ id: "open-chat", group: "open", icon: Sparkles, titleKey: "ai.open", titleDefault: "Open the chat", run })),
+    need(d.openTerminal, (run) => ({ id: "open-terminal", group: "open", icon: SquareTerminal, titleKey: "terminal.open", titleDefault: "Open Terminal", run })),
     need(d.openGraph, (run) => ({ id: "open-graph", group: "open", icon: Waypoints, titleKey: "graph.open", titleDefault: "Graph öffnen", hint: "Mod+Shift+G", run })),
     need(d.openTasks, (run) => ({ id: "open-tasks", group: "open", icon: ListChecks, titleKey: "tasks.openTasks", titleDefault: "Aufgaben öffnen", run })),
     need(d.openCalendar, (run) => ({ id: "open-calendar", group: "open", icon: Calendar, titleKey: "pim.openCalendar", titleDefault: "Kalender öffnen", run })),

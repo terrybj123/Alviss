@@ -66,7 +66,7 @@ import { Button } from "@plainva/ui";
 import { CommandPalette } from "./components/CommandPalette";
 import { appliedTheme, buildAppCommands, newEntries, newHandlersOf, requestNew } from "@plainva/ui";
 import { toggleLightDark } from "./services/theme";
-import { Plus, ChevronsDownUp, ChevronsUpDown, FileText, FolderTree, RefreshCw, ArrowUpDown, X, Sparkles } from "lucide-react";
+import { Plus, ChevronsDownUp, ChevronsUpDown, FileText, FolderTree, RefreshCw, ArrowUpDown, X, Sparkles, SquareTerminal } from "lucide-react";
 import { nextFolderSort, readStoredFolderSort, writeStoredFolderSort, type FolderSort, type FolderSortKey,
   SEARCH_SORT_KEYS, listSortLabelKey, nextSearchSort, readStoredSearchSort, writeStoredSearchSort, type SearchSort, type SearchSortKey } from "@plainva/ui";
 import { useDebouncedValue } from "@plainva/ui";
@@ -80,6 +80,7 @@ import {
 import { currentWindowParams, isOwnerWindow, windowStateKey } from "./services/windowContext";
 import { detectMac } from "./components/WindowControls";
 import { ChatHost } from "./components/ai/ChatHost";
+import { TerminalHost } from "./components/terminal/TerminalHost";
 import { CHAT_WIDTH_KEY, chatWidthFrom, clampChatWidth } from "./lib/chatPanelWidth";
 import { useQuickCaptureSink } from "./hooks/useJournal";
 import { useDayBoundary } from "./hooks/useDayBoundary";
@@ -184,7 +185,11 @@ export function AppShell({ capabilities, children }: { capabilities: ShellCapabi
     };
   }, []);
   const [showShortcuts, setShowShortcuts] = useState(false);
-  const [showChat, setShowChat] = useState(false);
+  // The dock on the right hosts ONE surface at a time: the chat or the
+  // terminal (2026-12-30). One state makes that exclusion structural, and both
+  // reuse the same divider and the same width.
+  const [dockPane, setDockPane] = useState<"chat" | "terminal" | null>(null);
+  const showChat = dockPane === "chat";
   const [showQuickSwitcher, setShowQuickSwitcher] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showFindReplace, setShowFindReplace] = useState(false);
@@ -945,7 +950,10 @@ export function AppShell({ capabilities, children }: { capabilities: ShellCapabi
         void import("./services/uiZoom").then(({ setStoredUiZoom, DEFAULT_UI_ZOOM }) => setStoredUiZoom(DEFAULT_UI_ZOOM)).catch(() => {});
       } else if (mod && e.shiftKey && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setShowChat((open) => !open);
+        setDockPane((pane) => (pane === "chat" ? null : "chat"));
+      } else if (mod && e.shiftKey && e.code === "Backquote") {
+        e.preventDefault();
+        setDockPane((pane) => (pane === "terminal" ? null : "terminal"));
       } else if (mod && e.key === ",") {
         e.preventDefault();
         capabilities.openSettings();
@@ -1433,16 +1441,26 @@ export function AppShell({ capabilities, children }: { capabilities: ShellCapabi
         {/* The chat is one click from the tree, not a shortcut to remember
             (finding 2026-11-15): it sits above the view switch so it stays put
             whichever view is showing, and above the search results too. */}
-        <div style={{ padding: '0 var(--side-head-pad) var(--space-1)' }}>
+        <div style={{ padding: '0 var(--side-head-pad) var(--space-1)', display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
           <Button
             variant={showChat ? 'tonal' : 'ghost'}
             size="sm"
             icon={<Sparkles size={ICON.ui} />}
-            onClick={() => setShowChat((open) => !open)}
+            onClick={() => setDockPane((pane) => (pane === "chat" ? null : "chat"))}
             style={{ width: '100%', justifyContent: 'flex-start' }}
             data-testid="sidebar-chat"
           >
             {t("ai.open")}
+          </Button>
+          <Button
+            variant={dockPane === "terminal" ? 'tonal' : 'ghost'}
+            size="sm"
+            icon={<SquareTerminal size={ICON.ui} />}
+            onClick={() => setDockPane((pane) => (pane === "terminal" ? null : "terminal"))}
+            style={{ width: '100%', justifyContent: 'flex-start' }}
+            data-testid="sidebar-terminal"
+          >
+            {t("terminal.open")}
           </Button>
         </div>
         {/* "Recently opened" and Bookmarks sit ABOVE the view switch, so they
@@ -1760,16 +1778,20 @@ export function AppShell({ capabilities, children }: { capabilities: ShellCapabi
         })}
       </main>
 
-      {showChat && (
+      {dockPane !== null && (
         <div onMouseDown={startChatResize} style={sidebarResizeHandleStyle} aria-hidden="true" data-tip={t("sidebar.resize")} data-testid="chat-resize-handle" />
       )}
-      {showChat && (
+      {dockPane !== null && (
         <aside
           ref={chatAsideRef}
-          aria-label={t("ai.title")}
+          aria-label={dockPane === "terminal" ? t("terminal.title") : t("ai.title")}
           style={{ width: `${chatWidth}px`, flexShrink: 0, minWidth: 0, display: "flex", flexDirection: "column", borderInlineStart: "1px solid var(--border-color-light)", background: "var(--bg-secondary)" }}
         >
-          <ChatHost activePath={activePath} onClose={() => setShowChat(false)} />
+          {dockPane === "chat" ? (
+            <ChatHost activePath={activePath} onClose={() => setDockPane(null)} />
+          ) : (
+            <TerminalHost cwd={vaultPath} onClose={() => setDockPane(null)} />
+          )}
         </aside>
       )}
 
@@ -1870,7 +1892,8 @@ export function AppShell({ capabilities, children }: { capabilities: ShellCapabi
             toggleTheme: () => { void toggleLightDark(); },
             // The stored theme, not <html> — "My theme" may be previewing a mood (E22).
             themeTogglePinned: () => appliedTheme().pinned,
-            openChat: () => setShowChat(true),
+            openChat: () => setDockPane("chat"),
+            openTerminal: () => setDockPane("terminal"),
             openSettings: () => capabilities.openSettings(),
             openShortcuts: () => setShowShortcuts(true),
             openFindReplace: () => setShowFindReplace(true),

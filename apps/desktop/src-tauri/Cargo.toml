@@ -66,6 +66,9 @@ sha2 = "0.11"
 # Binary payloads for write_file_atomic travel as base64 strings over the IPC
 # (a JSON number-array would be ~4x the size; raw bodies don't mix with params).
 base64 = "0.23"
+# The embedded terminal (2026-12-30): a real PTY, because claude/opencode and
+# every other TUI check isatty() and a pipe would make them refuse to run.
+portable-pty = "0.9"
 # Read-only IMAP mail capture (PIM stage 5). The sync imap client runs inside
 # spawn_blocking; TLS goes through rustls over a plain TcpStream so the app
 # stays OpenSSL-free cross-platform (same decision as reqwest above).

@@ -407,6 +407,8 @@ const VERBATIM_ALLOWED = new Set<string>([
   "ai.protocolAnthropic",
   "ai.title",
   "ai.name",
+  // "Terminal" is the word in German, French, Spanish, Italian, Dutch, Polish and Portuguese too.
+  "terminal.title",
   // The chat ships in English, Simplified Chinese, German (maintained) and
   // French and Japanese (machine, marked beta). The remaining bundles carry the
   // English string as a placeholder, which is a decision, not a forgotten

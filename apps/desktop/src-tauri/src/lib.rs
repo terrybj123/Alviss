@@ -12,6 +12,7 @@ mod backup;
 mod db_batch;
 mod linux_appimage;
 mod llm;
+mod terminal;
 #[cfg(target_os = "macos")]
 mod macos_spellcheck;
 mod mail_imap;
@@ -392,6 +393,7 @@ pub fn run() {
         .manage(tray::TrayState::default())
         .manage(window_state::WindowStateStore::default())
         .manage(llm::LlmHub::default())
+        .manage(terminal::TerminalHub::default())
         .setup(|app| {
             // The isolated dev build (tauri.dev.conf.json, identifier
             // com.plainva.desktop.dev) and the Labs build of a feature branch
@@ -439,6 +441,10 @@ pub fn run() {
             llm::llm_models,
             llm::llm_set_key,
             llm::llm_clear_key,
+            terminal::terminal_open,
+            terminal::terminal_write,
+            terminal::terminal_resize,
+            terminal::terminal_close,
             session::desktop_session_kind,
             app_identity::app_updates_managed_by,
             atomic_write::register_write_root,

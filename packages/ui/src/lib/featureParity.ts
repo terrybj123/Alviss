@@ -268,6 +268,20 @@ export const PARITY_FEATURES: ParityFeatureDef[] = [
     verified: "2026-11-14",
   },
   {
+    id: "terminal-dock",
+    title: "A real shell docked beside the note",
+    area: "ai",
+    kind: "decision",
+    desktop: "yes",
+    mobile: null,
+    mobileReason:
+      "A terminal is a process tree attached to a PTY. iOS and Android app " +
+      "sandboxes provide neither a PTY nor a shell to attach it to, so there is " +
+      "nothing the phone build could open. Desktop only by platform limit " +
+      "(2026-12-30).",
+    verified: "2026-12-30",
+  },
+  {
     id: "density-mode",
     title: "Comfortable/compact density choice",
     area: "appearance",

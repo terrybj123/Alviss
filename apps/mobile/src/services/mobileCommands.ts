@@ -175,6 +175,7 @@ export const MOBILE_ABSENT_COMMANDS: Readonly<Record<string, string>> = {
   "reopen-tab": "editor-tabs",
   // The chat is a desktop surface first; the phone gets its own panel later.
   "open-chat": "ai-chat",
+  "open-terminal": "terminal-dock",
   "open-comms-window": "multi-window",
   "open-second-window": "multi-window",
   "open-vault-window": "multi-vault",
